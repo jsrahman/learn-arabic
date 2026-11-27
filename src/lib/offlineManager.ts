@@ -50,11 +50,14 @@ export const OFFLINE_CORE_ROUTES = [
   "/profile",
 ];
 
-// All 18 level quizzes for complete offline coverage
-export const OFFLINE_QUIZ_ROUTES = Array.from(
-  { length: 18 },
-  (_, i) => `/quiz/q${i + 1}`
-);
+// All 18 level quizzes plus Level 1 horof drill quizzes for complete offline coverage
+export const OFFLINE_QUIZ_ROUTES = [
+  ...Array.from({ length: 18 }, (_, i) => `/quiz/q${i + 1}`),
+  "/quiz/q1-2",
+  "/quiz/q1-3",
+  "/quiz/q1-4",
+  "/quiz/q1-5",
+];
 
 // Foundation lesson routes for instant offline availability
 export const OFFLINE_LESSON_ROUTES = [

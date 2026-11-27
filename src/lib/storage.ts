@@ -143,7 +143,7 @@ export function saveQuizScore(quizId: string, scorePercent: number, earnedXp = 1
 
   // If passed (>= 70%), unlock the next level
   const unlocked = new Set(current.unlockedLevels);
-  const match = quizId.match(/^q(\d+)$/);
+  const match = quizId.match(/^q(\d+)(?:-\d+)?$/);
   if (match && scorePercent >= 70) {
     const qLevel = parseInt(match[1], 10);
     if (qLevel < 18) {

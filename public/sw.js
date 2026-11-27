@@ -18,8 +18,12 @@ const CORE_ROUTES = [
   "/learn/l2-2",
   "/learn/l2-3",
   "/learn/l2-4",
-  // All 18 level quizzes for instant offline access
+  // All 18 level quizzes + Level 1 horof quizzes for instant offline access
   "/quiz/q1",
+  "/quiz/q1-2",
+  "/quiz/q1-3",
+  "/quiz/q1-4",
+  "/quiz/q1-5",
   "/quiz/q2",
   "/quiz/q3",
   "/quiz/q4",
