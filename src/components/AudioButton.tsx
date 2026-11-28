@@ -44,7 +44,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
         {
           id: "audio-missing",
           duration: 3000,
-        }
+        },
       );
       return;
     }
@@ -66,7 +66,8 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
               anyErr.name === "AbortError" ||
               anyErr.code === 20 ||
               (typeof anyErr.message === "string" &&
-                (anyErr.message.includes("interrupted") || anyErr.message.includes("pause")))
+                (anyErr.message.includes("interrupted") ||
+                  anyErr.message.includes("pause")))
             ) {
               setIsPlaying(false);
               return;
@@ -81,9 +82,9 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
             {
               id: "audio-err",
               duration: 3000,
-            }
+            },
           );
-        }
+        },
       );
     } catch (err) {
       if (err && typeof err === "object") {
@@ -92,7 +93,8 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
           anyErr.name === "AbortError" ||
           anyErr.code === 20 ||
           (typeof anyErr.message === "string" &&
-            (anyErr.message.includes("interrupted") || anyErr.message.includes("pause")))
+            (anyErr.message.includes("interrupted") ||
+              anyErr.message.includes("pause")))
         ) {
           setIsPlaying(false);
           return;
@@ -100,13 +102,10 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
       }
       console.warn("Audio playback error:", err);
       setIsPlaying(false);
-      toast.error(
-        isBangla ? "অডিও প্লে করা যায়নি" : "Could not play audio",
-        {
-          id: "audio-err",
-          duration: 3000,
-        }
-      );
+      toast.error(isBangla ? "অডিও প্লে করা যায়নি" : "Could not play audio", {
+        id: "audio-err",
+        duration: 3000,
+      });
     }
   };
 
@@ -129,8 +128,7 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
       "bg-sand-200 hover:bg-sand-300 text-emerald-900 dark:bg-night-800 dark:hover:bg-night-700 dark:text-emerald-300 border border-sand-300 dark:border-night-700",
     subtle:
       "bg-transparent hover:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-600/20",
-    gold:
-      "bg-gold-500 hover:bg-gold-600 text-night-950 font-bold shadow-md hover:shadow-gold-500/30",
+    gold: "bg-gold-500 hover:bg-gold-600 text-night-950 font-bold shadow-md hover:shadow-gold-500/30",
   };
 
   return (
@@ -140,13 +138,13 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
       aria-label={label || (isPlaying ? "Stop audio" : "Play pronunciation")}
       title={label || (isPlaying ? "Stop audio" : "Listen to pronunciation")}
       className={cn(
-        "relative inline-flex items-center justify-center rounded-full transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2",
+        "relative inline-flex gap-2 items-center justify-center rounded-full transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2",
         label
           ? "px-4 py-2.5 sm:py-3 min-h-[44px] rounded-xl w-auto text-xs sm:text-sm font-semibold"
           : sizeClasses[size],
         variantClasses[variant],
         isPlaying && "ring-2 ring-gold-400 ring-offset-1 scale-105",
-        className
+        className,
       )}
     >
       {/* Ripple ring animation when active */}
@@ -155,7 +153,9 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
       )}
 
       {isPlaying ? (
-        <VolumeX className={cn(iconSizes[size], "animate-pulse text-gold-300")} />
+        <VolumeX
+          className={cn(iconSizes[size], "animate-pulse text-gold-300")}
+        />
       ) : (
         <Volume2 className={iconSizes[size]} />
       )}
@@ -164,4 +164,3 @@ export const AudioButton: React.FC<AudioButtonProps> = ({
     </button>
   );
 };
-
